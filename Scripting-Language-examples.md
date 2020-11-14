@@ -126,6 +126,39 @@ There is now a possibility to make If clauses and compare via "Is". For now it's
             EndIf            
         EndIf
     EndIf
+
+:And ( a, b, r )
+    Set Tag r = .t
+    If a Is .f
+        Set Tag r = .f
+    EndIf
+    If b Is .f
+        Set Tag r = .f
+    EndIf
+
+:Or ( a, b, r)    
+    Set Tag r = .f
+    If a Is .t
+        Set Tag r = .t
+    EndIf
+    If b Is .t
+        Set Tag r = .t
+    EndIf
+     
+:Not ( a, r )
+    If a Is .t
+        Set Tag r = .f
+    EndIf
+    If a Is .f
+        Set Tag r = .t
+    EndIf
+     
+:test ( x )
+    Set Tag a = .t
+    Set Tag b = .f
+    Set Tag r = .NA
+    :And ( a, b, r )
+    :Not ( r, r )
 ```
 
 #### Scripting Language Limitations
